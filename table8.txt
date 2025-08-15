@@ -1,0 +1,38 @@
+After Inserting Data
+
+| EmployeeID | Name          | Department | Salary   |
+| ---------- | ------------- | ---------- | -------- |
+| 1          | Alice Johnson | HR         | 50000.00 |
+| 2          | Bob Smith     | IT         | 60000.00 |
+| 3          | Charlie Brown | Finance    | 55000.00 |
+| 4          | David Clark   | IT         | 70000.00 |
+
+
+Testing the Function
+
+| Name          | Salary   | Bonus   |
+| ------------- | -------- | ------- |
+| Alice Johnson | 50000.00 | 2500.00 |
+| Bob Smith     | 60000.00 | 6000.00 |
+| Charlie Brown | 55000.00 | 2750.00 |
+| David Clark   | 70000.00 | 7000.00 |
+
+
+Testing the Procedure
+
+| EmployeeID | Name          | Department | Salary   |
+| ---------- | ------------- | ---------- | -------- |
+| 1          | Alice Johnson | HR         | 50000.00 |
+| 2          | Bob Smith     | IT         | 69000.00 |
+| 3          | Charlie Brown | Finance    | 55000.00 |
+| 4          | David Clark   | IT         | 70000.00 |
+
+
+If We Run the Procedure for a Salary ≥ 65,000
+
+| EmployeeID | Name          | Department | Salary   |
+| ---------- | ------------- | ---------- | -------- |
+| 1          | Alice Johnson | HR         | 50000.00 |
+| 2          | Bob Smith     | IT         | 69000.00 |
+| 3          | Charlie Brown | Finance    | 55000.00 |
+| 4          | David Clark   | IT         | 71000.00 |

@@ -1,0 +1,66 @@
+# Creation
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Department VARCHAR(50),
+    Salary DECIMAL(10,2)
+);
+
+#Insertion
+INSERT INTO Employees (Name, Department, Salary) VALUES
+('Alice Johnson', 'HR', 50000),
+('Bob Smith', 'IT', 60000),
+('Charlie Brown', 'Finance', 55000),
+('David Clark', 'IT', 70000);
+
+#Create a FUNCTION with parameters and conditional logic
+DELIMITER //
+CREATE FUNCTION GetBonus(salary DECIMAL(10,2)) 
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE bonus DECIMAL(10,2);
+
+    IF salary >= 60000 THEN
+        SET bonus = salary * 0.10;  -- 10% bonus
+    ELSE
+        SET bonus = salary * 0.05;  -- 5% bonus
+    END IF;
+
+    RETURN bonus;
+END //
+DELIMITER ;
+
+#Create a PROCEDURE with parameters and conditional logic
+DELIMITER //
+CREATE PROCEDURE UpdateSalary(
+    IN emp_id INT,
+    IN increase_percent DECIMAL(5,2)
+)
+BEGIN
+    DECLARE current_salary DECIMAL(10,2);
+
+    # query : Get current salary
+    SELECT Salary INTO current_salary 
+    FROM Employees 
+    WHERE EmployeeID = emp_id;
+
+    # query : increase salary only if less than 65000
+    IF current_salary < 65000 THEN
+        UPDATE Employees
+        SET Salary = Salary + (Salary * (increase_percent / 100))
+        WHERE EmployeeID = emp_id;
+    ELSE
+        UPDATE Employees
+        SET Salary = Salary + 1000  -- fixed increase
+        WHERE EmployeeID = emp_id;
+    END IF;
+END //
+DELIMITER ;
+
+#Test the function
+SELECT Name, Salary, GetBonus(Salary) AS Bonus FROM Employees;
+
+# Test the procedure
+CALL UpdateSalary(2, 15);  -- Increase Bob's salary by 15% if condition met
+SELECT * FROM Employees;
